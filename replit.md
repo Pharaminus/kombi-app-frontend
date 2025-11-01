@@ -105,20 +105,31 @@ Le projet utilise **shadcn/ui** qui fournit :
 
 ## 🚀 Fonctionnalités
 
-### Actuelles
-- ✅ Navigation complète
-- ✅ Structure de pages e-commerce
-- ✅ Services API prêts pour Django
-- ✅ Gestion d'état (auth, cart)
-- ✅ Types TypeScript complets
+### ✅ Implémentées (Frontend)
+- Navigation complète avec React Router
+- Structure de pages e-commerce complète
+- Services API prêts pour Django REST Framework + SimpleJWT
+- Gestion d'état avec Zustand (auth, cart)
+- Types TypeScript complets et cohérents
+- Composants UI modernes et réutilisables :
+  - SearchBar avec autocomplete
+  - ProductFilters (catégories, prix, rating, disponibilité)
+  - QuickView pour aperçu rapide des produits
+  - EmptyState pour états vides élégants
+  - SkeletonLoader pour états de chargement
+  - ProductRating pour affichage des notes
+- Authentification JWT avec refresh automatique
+- Gestion du panier en temps réel
+- Pages de commandes et suivi
 
-### À implémenter avec Django
-- [ ] Données réelles des produits
-- [ ] Authentification fonctionnelle
-- [ ] Paiements (Stripe/PayPal)
-- [ ] Uploads d'images
-- [ ] Emails transactionnels
-- [ ] Analytics
+### À implémenter (Backend Django)
+- Modèles de données (Product, Order, Cart, User, etc.)
+- Endpoints API REST (voir INTEGRATION_DJANGO.md)
+- Authentification SimpleJWT (voir DJANGO_AUTH_EXAMPLE.md)
+- Paiements (Stripe/PayPal)
+- Upload et gestion d'images
+- Emails transactionnels
+- Analytics et reporting
 
 ## 📚 Documentation
 
