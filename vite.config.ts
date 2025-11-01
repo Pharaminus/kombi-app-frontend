@@ -4,10 +4,9 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 export default defineConfig(({ mode }) => ({
-  root: path.resolve(__dirname, "client"),
-  build: {
-    outDir: path.resolve(__dirname, "dist/public"),
-    emptyOutDir: true,
+  server: {
+    host: true,
+    port: 5000,
   },
   plugins: [
     react(),
@@ -15,10 +14,7 @@ export default defineConfig(({ mode }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "client/src"),
-      "@shared": path.resolve(__dirname, "shared"),
-      "@assets": path.resolve(__dirname, "client/public"),
-      "@lib": path.resolve(__dirname, "client/src/lib"),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
 }));
