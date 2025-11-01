@@ -99,47 +99,64 @@ export function Header() {
             {isAuthenticated ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center gap-2" data-testid="button-user-menu">
-                    <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white font-semibold">
-                      {user?.first_name?.[0] || user?.email?.[0].toUpperCase()}
+                  <Button 
+                    variant="ghost" 
+                    className="flex items-center gap-2 hover:bg-orange-50" 
+                    data-testid="button-user-menu"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold shadow-md">
+                      {user?.first_name?.[0]?.toUpperCase() || user?.email?.[0].toUpperCase()}
                     </div>
-                    <span className="hidden lg:inline">{user?.first_name}</span>
-                    <ChevronDown className="h-4 w-4" />
+                    <div className="hidden lg:flex flex-col items-start">
+                      <span className="text-sm font-semibold">{user?.first_name || 'Mon compte'}</span>
+                      <span className="text-xs text-muted-foreground">Mon profil</span>
+                    </div>
+                    <ChevronDown className="h-4 w-4 hidden lg:block" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>
-                    <div>
-                      <p className="font-semibold">{user?.first_name} {user?.last_name}</p>
-                      <p className="text-xs text-muted-foreground">{user?.email}</p>
+                <DropdownMenuContent align="end" className="w-64">
+                  <DropdownMenuLabel className="pb-2">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        {user?.first_name?.[0]?.toUpperCase() || user?.email?.[0].toUpperCase()}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold truncate">{user?.first_name} {user?.last_name}</p>
+                        <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+                      </div>
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
-                    <Link to="/profile" className="cursor-pointer">
-                      <User className="mr-2 h-4 w-4" />
-                      Mon Profil
+                    <Link to="/profile" className="cursor-pointer py-2">
+                      <User className="mr-3 h-4 w-4 text-orange-500" />
+                      <span className="font-medium">Mon Profil</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link to="/orders" className="cursor-pointer">
-                      <Package className="mr-2 h-4 w-4" />
-                      Mes Commandes
+                    <Link to="/orders" className="cursor-pointer py-2">
+                      <Package className="mr-3 h-4 w-4 text-orange-500" />
+                      <span className="font-medium">Mes Commandes</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link to="/wishlist" className="cursor-pointer">
-                      <Heart className="mr-2 h-4 w-4" />
-                      Liste de Souhaits
+                    <Link to="/wishlist" className="cursor-pointer py-2">
+                      <Heart className="mr-3 h-4 w-4 text-orange-500" />
+                      <span className="font-medium">Liste de Souhaits</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link to="/recently-viewed" className="cursor-pointer">
-                      Consulter Récemment
+                    <Link to="/recently-viewed" className="cursor-pointer py-2">
+                      <ShoppingCart className="mr-3 h-4 w-4 text-orange-500" />
+                      <span className="font-medium">Récemment Consultés</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-red-600 cursor-pointer" data-testid="button-logout">
+                  <DropdownMenuItem 
+                    onClick={handleLogout} 
+                    className="text-red-600 cursor-pointer py-2 font-medium" 
+                    data-testid="button-logout"
+                  >
                     Déconnexion
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -147,12 +164,12 @@ export function Header() {
             ) : (
               <div className="flex items-center gap-2">
                 <Link to="/login">
-                  <Button variant="outline" size="sm" data-testid="button-login">
+                  <Button variant="outline" size="sm" className="border-orange-200 hover:bg-orange-50" data-testid="button-login">
                     Connexion
                   </Button>
                 </Link>
                 <Link to="/register">
-                  <Button size="sm" className="bg-orange-500 hover:bg-orange-600" data-testid="button-register">
+                  <Button size="sm" className="bg-orange-500 hover:bg-orange-600 shadow-md" data-testid="button-register">
                     Inscription
                   </Button>
                 </Link>

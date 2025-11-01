@@ -1,5 +1,3 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Package, Headphones, Bell } from "lucide-react";
@@ -16,10 +14,7 @@ export default function NotificationDetail() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 bg-secondary/30">
-        <div className="container px-4 py-6 max-w-3xl">
+    <div className="container px-4 py-6 max-w-3xl">
           <div className="mb-4">
             <Button variant="ghost" onClick={() => navigate(-1)}>
               <ArrowLeft className="h-4 w-4" /> Retour
@@ -49,8 +44,5 @@ export default function NotificationDetail() {
             </div>
           </Card>
         </div>
-      </main>
-      <Footer />
-    </div>
   );
 }

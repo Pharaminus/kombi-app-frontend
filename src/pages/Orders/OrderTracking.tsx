@@ -1,5 +1,3 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -86,10 +84,7 @@ export default function OrderTracking() {
   const { orderId } = useParams();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 bg-secondary/30">
-        <div className="container px-4 py-6 max-w-4xl">
+    <div className="container px-4 py-6 max-w-4xl">
           <div className="mb-6 flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
               <ArrowLeft className="h-5 w-5" />
@@ -235,8 +230,5 @@ export default function OrderTracking() {
             </div>
           </Card>
         </div>
-      </main>
-      <Footer />
-    </div>
   );
 }

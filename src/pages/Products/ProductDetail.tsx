@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ProductCard, Product } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -180,10 +178,7 @@ export default function ProductDetail() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 bg-secondary/30">
-        <div className="container px-4 py-6">
+    <div className="container px-4 py-6">
           <div className="mb-4">
             <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">
               <ArrowLeft className="h-4 w-4" />
@@ -505,8 +500,5 @@ export default function ProductDetail() {
             </div>
           </div>
         </div>
-      </main>
-      <Footer />
-    </div>
   );
 }

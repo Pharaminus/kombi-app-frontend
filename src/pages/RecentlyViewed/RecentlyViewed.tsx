@@ -1,5 +1,3 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ProductCard, Product } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -48,10 +46,7 @@ export default function RecentlyViewed() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 bg-secondary/30">
-          <div className="container px-4 py-12">
+      <div className="container px-4 py-12">
             <Card className="max-w-2xl mx-auto p-12 text-center">
               <div className="flex flex-col items-center gap-6">
                 <div className="h-32 w-32 rounded-full bg-orange-100 flex items-center justify-center">
@@ -69,17 +64,11 @@ export default function RecentlyViewed() {
               </div>
             </Card>
           </div>
-        </main>
-        <Footer />
-      </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 bg-secondary/30">
-        <div className="container px-4 py-6">
+    <div className="container px-4 py-6">
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
@@ -107,8 +96,5 @@ export default function RecentlyViewed() {
             ))}
           </div>
         </div>
-      </main>
-      <Footer />
-    </div>
   );
 }

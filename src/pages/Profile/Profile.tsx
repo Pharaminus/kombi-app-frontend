@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { LogOut, Edit2, Heart, Clock, Truck, Headphones, MessageSquare, RefreshCcw, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -46,14 +44,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Header />
-
+    <div className="bg-gray-50">
       {/* Hero Banner Orange */}
       <div className="bg-orange-500 h-32"></div>
 
       {/* Main Content */}
-      <main className="flex-1 -mt-16">
+      <div className="-mt-16">
         <div className="max-w-7xl mx-auto px-4 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Sidebar */}
@@ -170,7 +166,7 @@ export default function ProfilePage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* Footer - Orange Section */}
       <div className="bg-orange-500 text-white py-8 mt-12">

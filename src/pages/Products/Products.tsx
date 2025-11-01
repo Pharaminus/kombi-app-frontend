@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ProductCard, Product } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -38,11 +36,7 @@ export default function Products() {
   const [showFilters, setShowFilters] = useState(true);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      
-      <main className="flex-1 bg-secondary/30">
-        <div className="container px-4 py-6">
+    <div className="container px-4 py-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Filters Sidebar */}
             <aside className={`lg:col-span-3 ${showFilters ? '' : 'hidden lg:block'}`}>
@@ -223,9 +217,5 @@ export default function Products() {
             </div>
           </div>
         </div>
-      </main>
-
-      <Footer />
-    </div>
   );
 }
