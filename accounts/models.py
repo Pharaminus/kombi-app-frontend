@@ -20,12 +20,20 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser):
+    USER_ROLES = [
+        ('customer', 'Customer'),
+        ('vendor', 'Vendor'),
+        ('delivery', 'Delivery'),
+        ('admin', 'Admin'),
+    ]
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(unique=True)
     first_name = models.CharField(max_length=255)
     last_name = models.CharField(max_length=255)
     phone = models.CharField(max_length=50, null=True, blank=True)
     avatar = models.TextField(null=True, blank=True)
+    role = models.CharField(max_length=20, choices=USER_ROLES, default='customer')
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
