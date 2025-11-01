@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { ProductCard, Product } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -127,9 +125,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-background to-secondary/20">
-      <Header />
-      <main className="flex-1">
+    <div className="bg-gradient-to-b from-background to-secondary/20">
         <div className="container px-4 py-6">
           {/* Stats Section */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -341,8 +337,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </main>
-      <Footer />
     </div>
   );
 }

@@ -66,10 +66,11 @@ export function Header() {
         <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" data-testid="link-home">
-            <div className="flex items-center">
-              <span className="text-3xl">🛒</span>
-              <span className="text-2xl font-bold text-orange-500 ml-2">KOM-B</span>
-            </div>
+            <img 
+              src="/src/assets/logo.png" 
+              alt="KOM-B" 
+              className="h-12 w-auto"
+            />
           </Link>
 
           {/* Search Bar - Desktop */}
