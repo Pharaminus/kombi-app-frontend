@@ -17,10 +17,12 @@ import { useCart } from "@/hooks/useCart";
 import { NotificationsDropdown } from "./NotificationsDropdown";
 import { CartDropdown } from "./CartDropdown";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import logo from "@/assets/logo.png";
 
 const navigation = [
   { name: "Accueil", href: "/" },
   { name: "Produits", href: "/products" },
+  { name: "Catégories", href: "/categories" },
   { name: "Commandes", href: "/orders" },
   { name: "Aide", href: "/faq" },
   { name: "Contact", href: "/service-client" },
@@ -67,7 +69,7 @@ export function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" data-testid="link-home">
             <img 
-              src="/src/assets/logo.png" 
+              src={logo} 
               alt="KOM-B" 
               className="h-12 w-auto"
             />
