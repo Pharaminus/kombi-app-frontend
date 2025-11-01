@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
 
 // Pages
+import AccueilModerne from "./pages/AccueilModerne";
 import Index from "./pages/Index";
 import Home from "./pages/Home/Home";
 import Login from "./pages/Login_Register/Login";
@@ -57,8 +58,8 @@ const App = () => (
           <Route path="/verify" element={<Verify />} />
           
           {/* Routes with layout */}
-          <Route path="/" element={<Layout><Index /></Layout>} />
-          <Route path="/home" element={<Layout><Home /></Layout>} />
+          <Route path="/" element={<Layout><AccueilModerne /></Layout>} />
+          <Route path="/home" element={<Layout><AccueilModerne /></Layout>} />
           <Route path="/products" element={<Layout><Products /></Layout>} />
           <Route path="/products/:productId" element={<Layout><ProductDetail /></Layout>} />
           <Route path="/profile" element={<Layout><Profile /></Layout>} />

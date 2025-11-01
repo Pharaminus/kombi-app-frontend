@@ -44,19 +44,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b shadow-sm">
       {/* Top Bar */}
-      <div className="bg-orange-500 text-white py-2 px-4">
+      <div className="bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-white py-2.5 px-4 shadow-sm">
         <div className="container mx-auto flex items-center justify-between text-sm">
-          <div className="flex items-center gap-4">
-            <span>📱 Téléchargez l'application KOM-B</span>
+          <div className="flex items-center gap-2 animate-pulse">
+            <span className="text-lg">📱</span>
+            <span className="font-medium">Téléchargez l'application KOM-B</span>
+            <span className="hidden sm:inline text-xs bg-white/20 px-2 py-0.5 rounded-full">Nouveau</span>
           </div>
-          <div className="hidden md:flex items-center gap-4">
-            <Link to="/devenir-vendeur" className="hover:underline">
+          <div className="hidden md:flex items-center gap-6">
+            <Link to="/devenir-vendeur" className="hover:text-orange-100 transition-colors font-medium">
               Devenir Vendeur
             </Link>
-            <Link to="/devenir-livreur" className="hover:underline">
+            <Link to="/devenir-livreur" className="hover:text-orange-100 transition-colors font-medium">
               Devenir Livreur
             </Link>
-            <Link to="/aide" className="hover:underline">
+            <Link to="/aide" className="hover:text-orange-100 transition-colors font-medium">
               Aide
             </Link>
           </div>
