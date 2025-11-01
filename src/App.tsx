@@ -34,6 +34,9 @@ import ServiceClient from "./pages/ServiceClient";
 import DevenirVendeur from "./pages/DevenirVendeur";
 import DevenirLivreur from "./pages/DevenirLivreur";
 import Categories from "./pages/Categories";
+import VendorDashboard from "./pages/VendorDashboard";
+import DeliveryDashboard from "./pages/DeliveryDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -82,6 +85,12 @@ const App = () => (
           <Route path="/aide" element={<Layout><ServiceClient /></Layout>} />
           <Route path="/devenir-vendeur" element={<Layout><DevenirVendeur /></Layout>} />
           <Route path="/devenir-livreur" element={<Layout><DevenirLivreur /></Layout>} />
+          
+          {/* Role-based dashboards */}
+          <Route path="/vendor/dashboard" element={<Layout><VendorDashboard /></Layout>} />
+          <Route path="/delivery/dashboard" element={<Layout><DeliveryDashboard /></Layout>} />
+          <Route path="/admin/dashboard" element={<Layout><AdminDashboard /></Layout>} />
+          
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>
