@@ -139,6 +139,22 @@ Voir `INTEGRATION_DJANGO.md` pour :
 - Exemples de serializers et views
 - Configuration CORS et JWT
 
+## 🚀 Déploiement
+
+### Configuration Replit
+Le projet est configuré pour le déploiement Autoscale sur Replit :
+- **Build** : `npm run build` - Compile l'application
+- **Start** : `npm run start` - Sert l'application buildée sur le port 5000
+
+Pour publier votre application :
+1. Cliquez sur "Publish" dans l'interface Replit
+2. Sélectionnez "Autoscale Deployment"
+3. Les commandes de build et run sont déjà configurées
+4. Cliquez sur "Publish" pour déployer
+
+### Variables d'environnement en production
+N'oubliez pas de configurer `VITE_API_URL` dans les secrets de production pour pointer vers votre backend Django de production.
+
 ## 🎯 Prochaines étapes
 
 1. **Backend Django**
@@ -153,11 +169,10 @@ Voir `INTEGRATION_DJANGO.md` pour :
    - Ajouter des tests
    - Optimiser les performances
 
-3. **Déploiement**
-   - CI/CD
+3. **Production**
    - Monitoring
    - CDN pour les assets
-   - Cache Redis
+   - Cache (Redis côté Django)
 
 ## 💡 Conseils de développement
 

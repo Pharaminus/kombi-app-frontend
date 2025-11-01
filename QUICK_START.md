@@ -187,12 +187,31 @@ Tout le projet est typé. Profitez de l'autocomplétion et de la détection d'er
 2. L'URL dans `.env` est-elle correcte ?
 3. CORS est-il configuré pour accepter `http://localhost:5000` ?
 
+## 🚀 Déploiement sur Replit
+
+Le projet est prêt pour le déploiement Autoscale :
+
+```bash
+# Scripts disponibles
+npm run dev      # Développement local
+npm run build    # Build de production
+npm run start    # Servir la version buildée
+```
+
+Pour publier sur Replit :
+1. Cliquez sur "Publish" dans l'interface
+2. Sélectionnez "Autoscale Deployment"
+3. Configuration automatique (déjà configurée)
+4. Déployez !
+
+**Important** : Configurez `VITE_API_URL` dans les secrets de production.
+
 ## 🤝 Prochaines Étapes
 
 1. **Backend Django** : Implémentez les endpoints API (voir INTEGRATION_DJANGO.md)
 2. **Tests** : Ajoutez des tests unitaires et d'intégration
 3. **Performance** : Optimisez avec React.memo, useMemo, useCallback
-4. **Déploiement** : Configurez CI/CD et monitoring
+4. **Production** : Monitoring et analytics
 
 ## 💡 Astuces
 
