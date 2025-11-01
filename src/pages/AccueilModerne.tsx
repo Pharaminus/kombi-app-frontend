@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,7 +17,34 @@ import {
   Package
 } from "lucide-react";
 
+import shopping1 from "@/assets/stock_images/happy_people_shoppin_53a92671.jpg";
+import shopping2 from "@/assets/stock_images/happy_people_shoppin_026f1f89.jpg";
+import shopping3 from "@/assets/stock_images/happy_people_shoppin_d083ad1e.jpg";
+import fruits from "@/assets/stock_images/fresh_fruits_and_veg_49621c6e.jpg";
+import vegetables from "@/assets/stock_images/fresh_fruits_and_veg_075677b2.jpg";
+import fish from "@/assets/stock_images/fresh_fish_and_seafo_2ef69656.jpg";
+import dairy from "@/assets/stock_images/dairy_products_milk__94d15ac1.jpg";
+
 export default function AccueilModerne() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    { image: shopping1, text: "Des clients satisfaits chaque jour", category: "" },
+    { image: shopping2, text: "Une expérience d'achat unique", category: "" },
+    { image: shopping3, text: "Votre satisfaction, notre priorité", category: "" },
+    { image: fruits, text: "Fruits & Légumes Frais", category: "🥬 De nos plantations" },
+    { image: vegetables, text: "Produits Bio et Locaux", category: "🌱 Qualité garantie" },
+    { image: fish, text: "Viandes & Poissons", category: "🐟 Fraîcheur supérieure" },
+    { image: dairy, text: "Produits Laitiers", category: "🥛 Fromages et dérivés" },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
   const categories = [
     {
       icon: Leaf,
@@ -75,29 +103,52 @@ export default function AccueilModerne() {
     }
   ];
 
-  const promos = [
-    {
-      title: "🎉 Offre de Bienvenue",
-      description: "15% de réduction sur votre première commande",
-      code: "BIENVENUE15",
-      bg: "from-orange-500 to-red-500"
-    },
-    {
-      title: "🚚 Livraison Gratuite",
-      description: "Pour toute commande supérieure à 5000 FCFA",
-      code: "FRAIS5000",
-      bg: "from-blue-500 to-purple-600"
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-orange-50/50 to-white">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-orange-600 via-orange-500 to-orange-400 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxIDEuNzktNCA0LTRzNCAxLjc5IDQgNC0xLjc5IDQtNCA0LTQtMS43OS00LTR6bTAtMTBjMC0yLjIxIDEuNzktNCA0LTRzNCAxLjc5IDQgNC0xLjc5IDQtNCA0LTQtMS43OS00LTR6TTI2IDM0YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00em0wLTEwYzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-20"></div>
+      <section className="relative text-white overflow-hidden h-[600px] md:h-[700px]">
+        {/* Background Image Carousel */}
+        {slides.map((slide, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === currentSlide ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <img
+              src={slide.image}
+              alt={slide.text}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-orange-600/60"></div>
+            {/* Text overlay for category slides */}
+            {slide.category && (
+              <div className="absolute bottom-8 left-8 bg-black/50 backdrop-blur-sm px-6 py-3 rounded-lg">
+                <p className="text-2xl font-bold">{slide.text}</p>
+                <p className="text-orange-300 text-sm">{slide.category}</p>
+              </div>
+            )}
+          </div>
+        ))}
         
-        <div className="container mx-auto px-4 py-16 md:py-24 relative">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+        {/* Slide Indicators */}
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-2 h-2 rounded-full transition-all ${
+                index === currentSlide
+                  ? "bg-orange-500 w-8"
+                  : "bg-white/50 hover:bg-white/80"
+              }`}
+              data-testid={`slide-indicator-${index}`}
+            />
+          ))}
+        </div>
+        
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
+          <div className="max-w-4xl mx-auto text-center space-y-8 drop-shadow-2xl">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-4 animate-bounce">
               <Sparkles className="h-4 w-4" />
               <span>De la plantation à votre table</span>
@@ -151,33 +202,6 @@ export default function AccueilModerne() {
                 <div className="text-sm md:text-base text-orange-100 mt-1">Livraison</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Promotions */}
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-6">
-            {promos.map((promo, index) => (
-              <Card key={index} className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow">
-                <div className={`bg-gradient-to-r ${promo.bg} p-6 text-white`}>
-                  <h3 className="text-2xl font-bold mb-2">{promo.title}</h3>
-                  <p className="text-white/90 mb-4">{promo.description}</p>
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-white text-gray-900 hover:bg-white font-mono text-sm px-3 py-1">
-                      {promo.code}
-                    </Badge>
-                    <Link to="/products">
-                      <Button variant="secondary" size="sm" className="font-semibold">
-                        Profiter
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </Card>
-            ))}
           </div>
         </div>
       </section>
