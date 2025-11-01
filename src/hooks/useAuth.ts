@@ -5,7 +5,8 @@ import type { User } from '@/types/ecommerce';
 
 interface AuthState {
   user: User | null;
-  token: string | null;
+  accessToken: string | null;
+  refreshToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
@@ -25,16 +26,26 @@ export const useAuth = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
-      token: localStorage.getItem('auth_token'),
+      accessToken: localStorage.getItem('access_token'),
+      refreshToken: localStorage.getItem('refresh_token'),
       isAuthenticated: false,
       isLoading: false,
 
       login: async (email, password) => {
         set({ isLoading: true });
         try {
-          const { token, user } = await authApi.login(email, password);
-          localStorage.setItem('auth_token', token);
-          set({ user, token, isAuthenticated: true, isLoading: false });
+          const { access, refresh } = await authApi.login(email, password);
+          localStorage.setItem('access_token', access);
+          localStorage.setItem('refresh_token', refresh);
+          set({ 
+            accessToken: access, 
+            refreshToken: refresh, 
+            isAuthenticated: true,
+            isLoading: false 
+          });
+          
+          // Charger les infos utilisateur après le login (non bloquant)
+          get().loadUser().catch(console.error);
         } catch (error) {
           set({ isLoading: false });
           throw error;
@@ -44,9 +55,16 @@ export const useAuth = create<AuthState>()(
       register: async (data) => {
         set({ isLoading: true });
         try {
-          const { token, user } = await authApi.register(data);
-          localStorage.setItem('auth_token', token);
-          set({ user, token, isAuthenticated: true, isLoading: false });
+          const { access, refresh, user } = await authApi.register(data);
+          localStorage.setItem('access_token', access);
+          localStorage.setItem('refresh_token', refresh);
+          set({ 
+            user, 
+            accessToken: access, 
+            refreshToken: refresh, 
+            isAuthenticated: true, 
+            isLoading: false 
+          });
         } catch (error) {
           set({ isLoading: false });
           throw error;
@@ -54,13 +72,22 @@ export const useAuth = create<AuthState>()(
       },
 
       logout: async () => {
+        const refreshToken = get().refreshToken;
         try {
-          await authApi.logout();
+          if (refreshToken) {
+            await authApi.logout(refreshToken);
+          }
         } catch (error) {
           console.error('Logout error:', error);
         } finally {
-          localStorage.removeItem('auth_token');
-          set({ user: null, token: null, isAuthenticated: false });
+          localStorage.removeItem('access_token');
+          localStorage.removeItem('refresh_token');
+          set({ 
+            user: null, 
+            accessToken: null, 
+            refreshToken: null, 
+            isAuthenticated: false 
+          });
         }
       },
 
@@ -76,7 +103,7 @@ export const useAuth = create<AuthState>()(
       },
 
       loadUser: async () => {
-        const token = get().token;
+        const token = get().accessToken;
         if (!token) return;
 
         set({ isLoading: true });
@@ -84,14 +111,24 @@ export const useAuth = create<AuthState>()(
           const user = await authApi.getCurrentUser();
           set({ user, isAuthenticated: true, isLoading: false });
         } catch (error) {
-          localStorage.removeItem('auth_token');
-          set({ user: null, token: null, isAuthenticated: false, isLoading: false });
+          localStorage.removeItem('access_token');
+          localStorage.removeItem('refresh_token');
+          set({ 
+            user: null, 
+            accessToken: null, 
+            refreshToken: null, 
+            isAuthenticated: false, 
+            isLoading: false 
+          });
         }
       },
     }),
     {
       name: 'auth-storage',
-      partialize: (state) => ({ token: state.token }),
+      partialize: (state) => ({ 
+        accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
+      }),
     }
   )
 );

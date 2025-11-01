@@ -85,8 +85,17 @@ from datetime import timedelta
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS': False,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'UPDATE_LAST_LOGIN': True,
     'AUTH_HEADER_TYPES': ('Bearer',),
+    'AUTH_HEADER_NAME': 'HTTP_AUTHORIZATION',
+    'USER_ID_FIELD': 'id',
+    'USER_ID_CLAIM': 'user_id',
 }
+
+# Pour le blacklisting des tokens
+INSTALLED_APPS += ['rest_framework_simplejwt.token_blacklist']
 ```
 
 ### 3. URLs Django
@@ -99,8 +108,11 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/auth/login/', TokenObtainPairView.as_view()),
-    path('api/auth/refresh/', TokenRefreshView.as_view()),
+    # SimpleJWT endpoints (utilisés par le frontend)
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    # Endpoints custom pour votre app
+    path('api/auth/', include('your_ecommerce_app.auth_urls')),
     path('api/', include('your_ecommerce_app.urls')),
 ]
 ```
@@ -156,11 +168,13 @@ class ProductSerializer(serializers.ModelSerializer):
 Le frontend s'attend aux endpoints suivants :
 
 ### Authentification
-- `POST /api/auth/login/` - Connexion (retourne { token, user })
-- `POST /api/auth/register/` - Inscription
-- `POST /api/auth/logout/` - Déconnexion
+- `POST /api/token/` - Connexion avec SimpleJWT (retourne { access, refresh })
+- `POST /api/token/refresh/` - Rafraîchir le token d'accès (retourne { access })
+- `POST /api/auth/register/` - Inscription (retourne { access, refresh, user })
+- `POST /api/auth/logout/` - Déconnexion (blacklist le refresh token)
 - `POST /api/auth/verify-email/` - Vérification email
 - `POST /api/auth/password-reset/` - Demande de reset
+- `POST /api/auth/password-reset/confirm/` - Confirmer le reset
 - `GET /api/auth/me/` - Profil utilisateur courant
 - `PATCH /api/auth/me/` - Mise à jour profil
 
@@ -221,15 +235,38 @@ Le frontend s'attend aux endpoints suivants :
 
 ## Authentification
 
-Le frontend envoie automatiquement le token JWT dans le header :
-```
-Authorization: Bearer <token>
-```
+### Flux JWT avec Refresh Tokens
+
+Le frontend utilise le système de tokens JWT de Django REST Framework SimpleJWT :
+
+1. **Connexion** : L'utilisateur se connecte via `POST /api/token/` et reçoit :
+   ```json
+   {
+     "access": "<access_token>",  // Expire après 1 jour (configurable)
+     "refresh": "<refresh_token>"  // Expire après 7 jours (configurable)
+   }
+   ```
+
+2. **Requêtes authentifiées** : Le frontend envoie le token d'accès dans le header :
+   ```
+   Authorization: Bearer <access_token>
+   ```
+
+3. **Refresh automatique** : Quand le token d'accès expire (401), le frontend :
+   - Envoie le refresh token à `POST /api/token/refresh/`
+   - Reçoit un nouveau token d'accès
+   - Rejoue la requête originale avec le nouveau token
+   - Tout ceci se fait automatiquement via l'intercepteur Axios
+
+4. **Déconnexion** : Le frontend envoie le refresh token à `POST /api/auth/logout/` pour le blacklister
+
+### Backend Django
 
 Le backend doit :
-1. Valider le token
-2. Retourner 401 si invalide/expiré
+1. Valider le token d'accès
+2. Retourner 401 si invalide/expiré (le frontend s'occupera du refresh)
 3. Associer la requête à l'utilisateur authentifié
+4. Implémenter un endpoint custom de logout pour blacklister les refresh tokens
 
 ## Tests avec Mock Data
 
