@@ -1,20 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { 
-  Leaf, 
-  Fish, 
-  ShoppingBag, 
   Truck, 
   Shield, 
   Star,
   ArrowRight,
   Sparkles,
   Heart,
-  TrendingUp,
-  Package
+  ShoppingBag
 } from "lucide-react";
 
 import shopping1 from "@/assets/stock_images/happy_people_shoppin_53a92671.jpg";
@@ -44,41 +38,6 @@ export default function AccueilModerne() {
     }, 4000);
     return () => clearInterval(timer);
   }, [slides.length]);
-
-  const categories = [
-    {
-      icon: Leaf,
-      name: "Fruits & Légumes",
-      description: "Frais de nos plantations",
-      count: "150+ produits",
-      color: "from-green-500 to-emerald-600",
-      image: "🥬"
-    },
-    {
-      icon: Fish,
-      name: "Viandes & Poissons",
-      description: "Qualité supérieure",
-      count: "85+ produits",
-      color: "from-blue-500 to-cyan-600",
-      image: "🐟"
-    },
-    {
-      icon: Package,
-      name: "Produits Laitiers",
-      description: "Fromages et dérivés",
-      count: "45+ produits",
-      color: "from-yellow-500 to-orange-500",
-      image: "🥛"
-    },
-    {
-      icon: ShoppingBag,
-      name: "Épicerie",
-      description: "Produits secs",
-      count: "200+ produits",
-      color: "from-purple-500 to-pink-600",
-      image: "🛒"
-    }
-  ];
 
   const features = [
     {
@@ -202,51 +161,6 @@ export default function AccueilModerne() {
                 <div className="text-sm md:text-base text-orange-100 mt-1">Livraison</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section className="py-16 bg-gradient-to-b from-white to-orange-50/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
-              <TrendingUp className="h-4 w-4" />
-              <span>Nos Catégories</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Explorez notre Sélection
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Des produits frais et de qualité, triés sur le volet pour votre satisfaction
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((category, index) => {
-              const Icon = category.icon;
-              return (
-                <Link to="/categories" key={index}>
-                  <Card className="group hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden h-full cursor-pointer">
-                    <CardContent className="p-6">
-                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
-                        <span className="text-4xl">{category.image}</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
-                        {category.name}
-                      </h3>
-                      <p className="text-gray-600 text-sm mb-3">{category.description}</p>
-                      <div className="flex items-center justify-between">
-                        <Badge variant="secondary" className="text-xs">
-                          {category.count}
-                        </Badge>
-                        <ArrowRight className="h-4 w-4 text-orange-500 group-hover:translate-x-2 transition-transform" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
           </div>
         </div>
       </section>

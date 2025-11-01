@@ -31,7 +31,7 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev"
+args = "npx tsx server/index.ts"
 waitForPort = 5000
 
 [[ports]]
@@ -41,3 +41,7 @@ externalPort = 80
 [[ports]]
 localPort = 24678
 externalPort = 3000
+
+[[ports]]
+localPort = 37477
+externalPort = 3001
