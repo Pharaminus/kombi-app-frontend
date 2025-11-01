@@ -62,9 +62,9 @@ const App = () => (
           <Route path="/verify" element={<Verify />} />
           
           {/* Routes with layout */}
-          <Route path="/" element={<Layout><HomeKOMB /></Layout>} />
-          <Route path="/home" element={<Layout><HomeKOMB /></Layout>} />
-          <Route path="/accueil-moderne" element={<Layout><AccueilModerne /></Layout>} />
+          <Route path="/" element={<Layout><AccueilModerne /></Layout>} />
+          <Route path="/home" element={<Layout><AccueilModerne /></Layout>} />
+          <Route path="/home-komb" element={<Layout><HomeKOMB /></Layout>} />
           <Route path="/products" element={<Layout><Products /></Layout>} />
           <Route path="/products/:productId" element={<Layout><ProductDetail /></Layout>} />
           <Route path="/profile" element={<Layout><Profile /></Layout>} />
