@@ -8,11 +8,12 @@ Plateforme e-commerce moderne **KOM-B** ("De la plantation à votre table") cons
 
 ### Backend Stack
 - **Django 5.2** + **Django REST Framework** pour l'API REST
-- **PostgreSQL** via Replit Database (Neon)
+- **SQLite** (base de données locale, remplace PostgreSQL)
 - **SimpleJWT** pour l'authentification JWT
 - **django-cors-headers** pour CORS
 - **Whitenoise** pour servir les static files React
 - **5 apps Django** : accounts, catalog, cart, orders, engagement
+- **Système multi-rôles** : Customer, Vendor, Delivery, Admin
 
 ### Frontend Stack
 - **React 18** + **TypeScript** pour l'interface utilisateur
@@ -71,7 +72,7 @@ dist/                  # Frontend buildé (servi par Django)
 
 ### Variables d'environnement
 Les secrets sont automatiquement configurés par Replit :
-- `DATABASE_URL` - PostgreSQL connection string
+- `DATABASE_URL` - Non utilisé (SQLite local utilisé à la place)
 - `DJANGO_SECRET_KEY` - (optionnel, auto-généré si absent)
 
 ### Développement
@@ -165,10 +166,10 @@ POST /api/auth/refresh/
 
 ## 📊 Base de données
 
-### Modèles Django (14 tables)
+### Modèles Django (14 tables SQLite)
 
 **accounts**
-- User (custom AbstractBaseUser avec UUID)
+- User (custom AbstractBaseUser avec UUID + **rôles** : customer, vendor, delivery, admin)
 - Address
 - PaymentMethod
 
@@ -201,11 +202,13 @@ Crée :
 - 4 catégories (Fruits & Légumes, Viandes & Poissons, Produits Laitiers, Épicerie)
 - 1 vendeur (La Ferme Du Soleil Levant)
 - 14 produits KOM-B réalistes
-- 1 utilisateur demo : `demo@komb.com` / `demo123`
+- 1 utilisateur demo : `demo@komb.com` / `demo123` (rôle: customer)
 
 ## 🎨 Frontend React
 
 ### Pages implémentées
+
+**Pages Client** :
 - `/` - Page d'accueil avec carousel
 - `/login` - Connexion
 - `/register` - Inscription
@@ -215,6 +218,11 @@ Crée :
 - `/wishlist` - Liste de souhaits
 - `/orders` - Historique commandes
 - `/profile` - Profil utilisateur
+
+**Dashboards Multi-Rôles** :
+- `/vendor/dashboard` - Dashboard vendeur (gestion produits, commandes, statistiques)
+- `/delivery/dashboard` - Dashboard livreur (livraisons assignées, en cours, terminées)
+- `/admin/dashboard` - Dashboard administrateur (utilisateurs, vendeurs, analytiques)
 
 ### Intégration API
 
@@ -327,9 +335,51 @@ Structure claire pour ajouter des fonctionnalités :
 - **CORS** : Configuré pour dev, à restreindre en production
 - **JWT** : Access tokens courts (1h), refresh tokens longs (7j)
 - **Static Files** : Whitenoise sert le frontend React buildé
-- **Database** : PostgreSQL via DATABASE_URL (Replit managed)
+- **Database** : SQLite local (`db.sqlite3`)
+- **Multi-rôles** : 4 types d'utilisateurs avec dashboards dédiés
+
+## 🎭 Système Multi-Rôles
+
+### Rôles disponibles
+1. **Customer** (Client) - Achats, commandes, avis
+2. **Vendor** (Vendeur) - Gestion produits, commandes vendeurs
+3. **Delivery** (Livreur) - Suivi livraisons
+4. **Admin** (Administrateur) - Gestion plateforme complète
+
+### Dashboards par rôle
+
+**Vendor Dashboard** (`/vendor/dashboard`) :
+- Statistiques : produits, commandes actives, revenus
+- Gestion des produits (stock, prix, statut)
+- Suivi des commandes clients
+- Activité récente
+
+**Delivery Dashboard** (`/delivery/dashboard`) :
+- Livraisons assignées, en cours, terminées
+- Suivi GPS et distances
+- Temps de livraison moyen
+- Historique des livraisons
+
+**Admin Dashboard** (`/admin/dashboard`) :
+- Gestion utilisateurs (tous rôles)
+- Validation nouveaux vendeurs
+- Statistiques plateforme globales
+- Analytiques par catégorie
+- Suivi chiffre d'affaires
+
+### Accès aux dashboards
+Pour accéder aux dashboards, modifiez le rôle de l'utilisateur dans la base SQLite :
+```python
+# Dans Django shell
+python manage.py shell
+>>> from accounts.models import User
+>>> user = User.objects.get(email='demo@komb.com')
+>>> user.role = 'vendor'  # ou 'delivery', 'admin'
+>>> user.save()
+```
 
 ---
 
-**Stack** : Django 5.2 + DRF + PostgreSQL + React 18 + TypeScript + Vite  
+**Stack** : Django 5.2 + DRF + SQLite + React 18 + TypeScript + Vite  
+**Multi-rôles** : Customer, Vendor, Delivery, Admin  
 **Prêt pour production** ✅
